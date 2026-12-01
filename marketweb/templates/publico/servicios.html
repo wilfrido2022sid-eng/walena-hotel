@@ -1,0 +1,7 @@
+{% load static %}<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Servicios | Hotel Walena</title><link rel="stylesheet" href="{% static 'css/bootstrap.css' %}"><link rel="stylesheet" href="{% static 'css/bootstrap-icons.css' %}"><link rel="stylesheet" href="{% static 'css/public_site.css' %}?v=3"></head>
+<body class="public-site">{% include 'inc/header_publico.html' %}<main class="public-main"><div class="container">
+<header class="public-page-heading"><p class="public-eyebrow">Comodidad para tu estadía</p><h1>Servicios del hotel</h1><p>Revisa las comodidades anunciadas para Hotel Walena. Algunos elementos dependen del tipo de habitación o de las condiciones de la tarifa.</p></header>
+{% for grupo in servicios %}<section class="public-gallery-section"><div class="d-flex align-items-center gap-3 mb-3"><span class="public-card__icon"><i class="bi {{ grupo.icono }}" aria-hidden="true"></i></span><h2 class="mb-0">{{ grupo.categoria }}</h2></div><div class="public-grid">{% for nombre,detalle in grupo.items %}<article class="public-card"><div class="public-card__body"><h3>{{ nombre }}</h3><p>{{ detalle }}</p></div></article>{% endfor %}</div></section>{% endfor %}
+<div class="text-center mt-5"><a class="public-button public-button--gold" href="{% url 'disponibilidad' %}">Consultar disponibilidad</a></div>
+</div></main>{% include 'inc/footer_publico.html' %}<script src="{% static 'js/bootstrap.bundle.js' %}"></script></body></html>

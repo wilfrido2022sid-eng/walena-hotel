@@ -1,0 +1,12 @@
+{% load static %}<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Contacto | Hotel Walena</title><link rel="stylesheet" href="{% static 'css/bootstrap.css' %}"><link rel="stylesheet" href="{% static 'css/bootstrap-icons.css' %}"><link rel="stylesheet" href="{% static 'css/public_site.css' %}?v=3"></head>
+<body class="public-site">{% include 'inc/header_publico.html' %}<main class="public-main"><div class="container">
+<header class="public-page-heading"><p class="public-eyebrow">Estamos para ayudarte</p><h1>Contacto y ubicación</h1><p>Comunícate con el hotel para resolver dudas sobre disponibilidad, tarifas y servicios.</p></header>
+<section class="public-contact-panel"><div class="public-contact-info"><p class="public-eyebrow">Hotel Walena · Riohacha</p><h2 class="h3">Planifica tu visita</h2>
+<a href="tel:+573128335638"><i class="bi bi-telephone-fill"></i><span><strong>Teléfono y WhatsApp</strong><br>+57 312 833 5638</span></a>
+<a href="tel:+576057292894"><i class="bi bi-telephone"></i><span><strong>Línea adicional</strong><br>+57 605 729 2894</span></a>
+<a href="mailto:recepcionwalena@gmail.com"><i class="bi bi-envelope-fill"></i><span><strong>Correo</strong><br>recepcionwalena@gmail.com</span></a>
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Hotel%20Walena%2C%20Calle%2014B%20Bis%20%2315-05%2C%20Riohacha%2C%20La%20Guajira" target="_blank" rel="noopener noreferrer"><i class="bi bi-geo-alt-fill"></i><span><strong>Dirección</strong><br>Calle 14B Bis #15-05, Riohacha, La Guajira</span></a>
+<a class="public-button public-button--gold mt-3" href="{% url 'disponibilidad' %}">Consultar disponibilidad</a>
+</div><iframe class="public-map" src="https://maps.google.com/maps?q=Hotel%20Walena%2C%20Calle%2014B%20Bis%20%2315-05%2C%20Riohacha%2C%20La%20Guajira%2C%20Colombia&amp;z=16&amp;output=embed" title="Mapa de Hotel Walena en Riohacha" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></section>
+</div></main>{% include 'inc/footer_publico.html' %}<script src="{% static 'js/bootstrap.bundle.js' %}"></script></body></html>

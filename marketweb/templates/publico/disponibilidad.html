@@ -1,0 +1,34 @@
+{% load static %}<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Disponibilidad | Hotel Walena</title><link rel="stylesheet" href="{% static 'css/bootstrap.css' %}"><link rel="stylesheet" href="{% static 'css/bootstrap-icons.css' %}"><link rel="stylesheet" href="{% static 'css/styles.css' %}?v=34"><link rel="stylesheet" href="{% static 'css/public_site.css' %}?v=3"></head>
+<body class="public-site">
+{% include 'inc/header_publico.html' %}
+<main class="public-main"><div class="container">
+    <header class="public-page-heading"><p class="public-eyebrow">Planea tu visita</p><h1>Consulta disponibilidad</h1><p>Elige tus fechas y el tamaño de tu grupo para ver las habitaciones que podrían acomodarte. La solicitud se confirma directamente con recepción.</p></header>
+    <section class="public-search public-search--light" aria-label="Buscar habitaciones disponibles">
+        <form method="get" action="{% url 'disponibilidad' %}" class="row g-3 align-items-end">
+            <div class="col-12 col-md-6 col-lg-3"><label for="fecha_entrada">Fecha de entrada</label><input class="form-control" type="date" id="fecha_entrada" name="fecha_entrada" value="{{ f_entrada }}" min="{{ hoy }}" required></div>
+            <div class="col-12 col-md-6 col-lg-3"><label for="fecha_salida">Fecha de salida</label><input class="form-control" type="date" id="fecha_salida" name="fecha_salida" value="{{ f_salida }}" min="{{ f_entrada|default:hoy }}" required></div>
+            <div class="col-6 col-lg-2"><label for="num_adultos">Adultos</label><input class="form-control" type="number" id="num_adultos" name="num_adultos" min="1" value="{{ num_adultos_form }}" required></div>
+            <div class="col-6 col-lg-2"><label for="num_ninos">Niños</label><input class="form-control" type="number" id="num_ninos" name="num_ninos" min="0" value="{{ num_ninos_form }}" required></div>
+            <div class="col-12 col-lg-2"><button class="public-button public-button--gold w-100" type="submit"><i class="bi bi-search"></i> Buscar</button></div>
+        </form>
+        {% if error_fechas %}<div class="alert alert-danger mt-3 mb-0" role="alert">{{ error_fechas }}</div>{% endif %}
+        {% if error_ocupacion %}<div class="alert alert-danger mt-3 mb-0" role="alert">{{ error_ocupacion }}</div>{% endif %}
+    </section>
+    {% if not error_fechas and not error_ocupacion %}
+    <div class="public-results-heading"><div><p class="public-eyebrow">Tus resultados</p><h2>Habitaciones que puedes consultar</h2></div>{% if cant_noches %}<span>{{ cant_noches }} noche{{ cant_noches|pluralize:"s" }}</span>{% endif %}</div>
+    <div class="public-grid">
+        {% for hab in habitaciones %}
+        <article class="public-card">
+            <img class="public-room-image" src="{% static hab.ruta_imagen %}" alt="{{ hab.nombre_completo }}" loading="lazy">
+            <div class="public-card__body d-flex flex-column align-items-start"><h3>{{ hab.nombre_completo }}</h3><p>Piso {{ hab.piso }} · Hasta {{ hab.tipo.capacidad }} personas</p><p class="public-price">Desde ${{ hab.tipo.precio_base_formateado }} COP <small>por noche</small></p><a class="public-button public-button--gold mt-3" href="https://wa.me/573128335638" target="_blank" rel="noopener noreferrer"><i class="bi bi-whatsapp"></i> Consultar y solicitar</a></div>
+        </article>
+        {% empty %}<div class="public-empty"><i class="bi bi-calendar2-x" aria-hidden="true"></i><h2>No encontramos habitaciones para esa búsqueda</h2><p>Prueba con otras fechas o con un grupo más pequeño, o comunícate con recepción para preguntar por alternativas.</p><a class="public-button public-button--outline" href="https://wa.me/573128335638" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a></div>{% endfor %}
+    </div>
+    {% endif %}
+</div></main>
+{% include 'inc/footer_publico.html' %}
+<script src="{% static 'js/bootstrap.bundle.js' %}"></script><script>
+const entrada=document.getElementById('fecha_entrada'), salida=document.getElementById('fecha_salida');
+entrada?.addEventListener('change',()=>{salida.min=entrada.value;if(salida.value&&salida.value<=entrada.value)salida.value='';});
+</script></body></html>

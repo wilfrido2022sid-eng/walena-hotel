@@ -1,0 +1,22 @@
+{% load static %}
+<nav class="navbar navbar-expand-lg fixed-top public-nav {% if pagina_activa == 'inicio' %}navbar-dark navbar-walena-dinamico public-nav--home{% else %}navbar-habitaciones-page public-nav--inner{% endif %}" id="mainNav">
+    <div class="container">
+        <a class="navbar-brand public-nav__brand" href="{% url 'landing_page' %}" aria-label="Hotel Walena, inicio">
+            <img src="{% static 'img/walena-logo2.jpg' %}" alt="Hotel Walena">
+        </a>
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#publicNavMenu" aria-controls="publicNavMenu" aria-expanded="false" aria-label="Abrir menú">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="publicNavMenu">
+            <ul class="navbar-nav ms-auto align-items-lg-center text-uppercase fw-semibold">
+                <li class="nav-item"><a class="nav-link {% if pagina_activa == 'inicio' %}nav-pill-active{% endif %}" href="{% url 'landing_page' %}">Inicio</a></li>
+                <li class="nav-item"><a class="nav-link {% if pagina_activa == 'habitaciones' %}nav-pill-active{% endif %}" href="{% url 'habitaciones' %}">Habitaciones</a></li>
+                <li class="nav-item"><a class="nav-link {% if pagina_activa == 'servicios' %}nav-pill-active{% endif %}" href="{% url 'servicios_publicos' %}">Servicios</a></li>
+                <li class="nav-item"><a class="nav-link {% if pagina_activa == 'zona' %}nav-pill-active{% endif %}" href="{% url 'zona_publica' %}">Zona</a></li>
+                <li class="nav-item"><a class="nav-link {% if pagina_activa == 'galeria' %}nav-pill-active{% endif %}" href="{% url 'galeria_publica' %}">Galería</a></li>
+                <li class="nav-item"><a class="nav-link {% if pagina_activa == 'contacto' %}nav-pill-active{% endif %}" href="{% url 'contacto_publico' %}">Contacto</a></li>
+                <li class="nav-item ms-lg-2"><a class="public-nav__account" href="{% if request.session.usuario_rol == 'CLIENTE' %}{% url 'portal_huesped' %}{% else %}{% url 'login_huesped' %}{% endif %}"><i class="bi bi-person-circle" aria-hidden="true"></i><span>{% if request.session.usuario_rol == 'CLIENTE' %}Mi cuenta{% else %}Iniciar sesión{% endif %}</span></a></li>
+            </ul>
+        </div>
+    </div>
+</nav>

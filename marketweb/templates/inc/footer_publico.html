@@ -1,0 +1,49 @@
+{% load static %}
+<footer class="public-footer home-footer">
+    <div class="container py-5">
+        <div class="home-footer__grid">
+            <section class="home-footer__brand" aria-label="Acerca de Hotel Walena">
+                <a class="home-footer__marca" href="{% url 'landing_page' %}" aria-label="Hotel Walena, volver al inicio">
+                    <img src="{% static 'img/walena-logo2.jpg' %}" alt="Hotel Walena">
+                </a>
+                <p>Descansa en Riohacha y explora La Guajira desde Hotel Walena.</p>
+            </section>
+
+            <nav class="home-footer__column home-footer__enlaces" aria-label="Enlaces útiles">
+                <h2>Explora</h2>
+                <a href="{% url 'landing_page' %}">Inicio</a>
+                <a href="{% url 'habitaciones' %}">Habitaciones</a>
+                <a href="{% url 'servicios_publicos' %}">Servicios</a>
+                <a href="{% url 'zona_publica' %}">Zona</a>
+                <a href="{% url 'galeria_publica' %}">Galería</a>
+                <a href="{% url 'contacto_publico' %}">Contacto</a>
+            </nav>
+
+            <section class="home-footer__column home-footer__contacto" aria-labelledby="home-footer-contacto-title">
+                <h2 id="home-footer-contacto-title">Contáctanos</h2>
+                <a href="tel:+576057292894"><i class="bi bi-telephone-fill" aria-hidden="true"></i><span>+57 605 729 2894</span></a>
+                <a href="tel:+573128335638"><i class="bi bi-phone-fill" aria-hidden="true"></i><span>+57 312 833 5638</span></a>
+                <a href="mailto:recepcionwalena@gmail.com"><i class="bi bi-envelope-fill" aria-hidden="true"></i><span>recepcionwalena@gmail.com</span></a>
+                <a href="{% url 'contacto_publico' %}"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i><span>Calle 14B Bis #15-05, Riohacha</span></a>
+                <div class="home-footer__sociales" aria-label="Redes y mensajería">
+                    <a href="https://www.instagram.com/walenahotel/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Walena Hotel"><i class="bi bi-instagram" aria-hidden="true"></i></a>
+                    <a href="https://wa.me/573128335638" target="_blank" rel="noopener noreferrer" aria-label="Contactar a Walena Hotel por WhatsApp"><i class="bi bi-whatsapp" aria-hidden="true"></i></a>
+                </div>
+            </section>
+
+            <div class="home-footer__booking-column">
+                <a class="home-footer__booking" href="https://www.expedia.com/Riohacha-Hotels-Walena-Hotel.h96161277.Hotel-Information" target="_blank" rel="noopener noreferrer" aria-label="Ver opiniones de Walena Hotel en Expedia">
+                    <span class="home-footer__booking-card">
+                        <span class="home-footer__booking-marca">Expedia</span>
+                        <strong>9,6</strong>
+                        <span>Excepcional</span>
+                        <small>Ver opiniones en Expedia</small>
+                    </span>
+                </a>
+                <a class="home-footer__availability" href="{% url 'disponibilidad' %}">Consultar disponibilidad <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+                <a class="home-footer__guest-link" href="{% if request.session.usuario_rol == 'CLIENTE' %}{% url 'portal_huesped' %}{% else %}{% url 'login_huesped' %}{% endif %}">Acceso de huéspedes</a>
+            </div>
+        </div>
+        <div class="home-footer__legal">© Hotel Walena · Riohacha, La Guajira</div>
+    </div>
+</footer>

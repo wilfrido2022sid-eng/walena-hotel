@@ -1,0 +1,14 @@
+{% load static %}<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Habitaciones | Hotel Walena</title><link rel="stylesheet" href="{% static 'css/bootstrap.css' %}"><link rel="stylesheet" href="{% static 'css/bootstrap-icons.css' %}"><link rel="stylesheet" href="{% static 'css/styles.css' %}?v=34"><link rel="stylesheet" href="{% static 'css/public_site.css' %}?v=3"></head>
+<body class="public-site">{% include 'inc/header_publico.html' %}<main class="public-main"><div class="container">
+<header class="public-page-heading"><p class="public-eyebrow">Hotel Walena · Riohacha</p><h1>Nuestras habitaciones</h1><p>Conoce los nueve espacios del hotel, revisa sus imágenes y encuentra el que se ajusta a tu viaje. Selecciona una foto para ampliarla.</p></header>
+<div class="public-grid">
+{% for hab in habitaciones %}
+    {% with fotos=hab.rutas_imagenes %}
+    <article class="public-card" data-lightbox-group="habitacion-{{ hab.numero }}">
+        {% if fotos %}<img class="public-room-image" src="{% static fotos.0 %}" alt="{{ hab.nombre_completo }} en Hotel Walena" loading="lazy">{% endif %}
+        <div class="public-card__body"><p class="public-eyebrow mb-2">Habitación {{ hab.numero }} · Piso {{ hab.piso }}</p><h2>{{ hab.tipo.nombre }}</h2><p>Hasta {{ hab.tipo.capacidad }} personas</p><p class="public-price">Desde ${{ hab.tipo.precio_base_formateado }} COP <small>por noche</small></p><a class="public-button public-button--outline mt-3" href="{% url 'disponibilidad' %}">Consultar disponibilidad <i class="bi bi-arrow-right" aria-hidden="true"></i></a></div>
+        {% for foto in fotos %}{% if not forloop.first %}<span hidden data-gallery-image="{% static foto %}" data-gallery-alt="{{ hab.nombre_completo }}"></span>{% endif %}{% endfor %}
+    </article>
+    {% endwith %}
+{% empty %}<p>No hay habitaciones disponibles para mostrar.</p>{% endfor %}
+</div></div></main>{% include 'inc/footer_publico.html' %}<script src="{% static 'js/bootstrap.bundle.js' %}"></script><script src="{% static 'js/gallery_lightbox.js' %}?v=3"></script></body></html>

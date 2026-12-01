@@ -1,0 +1,212 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Walena | Riohacha, La Guajira</title>
+    
+    <link rel="stylesheet" href="{% static 'css/bootstrap.css' %}">
+    <link rel="stylesheet" href="{% static 'css/bootstrap-icons.css' %}">
+    <link rel="stylesheet" href="{% static 'css/aos.css' %}">
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}?v=33">
+    <link rel="stylesheet" href="{% static 'css/public_site.css' %}?v=3">
+</head>
+<body class="bg-light public-site">
+
+    {% include 'inc/header_publico.html' %}
+
+    <!-- 2. HERO: CARRUSEL DE HOTEL WALENA Y LA GUAJIRA -->
+    <header id="inicio" class="hero-palacete position-relative overflow-hidden">
+        <div id="heroCarousel" class="carousel slide carousel-fade hero-carousel" role="region" aria-roledescription="carrusel" aria-label="Imágenes de Hotel Walena">
+            <div class="carousel-inner h-100">
+                <div class="carousel-item active h-100" role="group" aria-roledescription="diapositiva" aria-label="1 de 3: fachada de Hotel Walena">
+                    <img src="{% static 'img/casa-walena.jpg' %}" alt="Fachada de Hotel Walena en Riohacha" class="hero-carousel-img">
+                </div>
+                <div class="carousel-item h-100" role="group" aria-roledescription="diapositiva" aria-label="2 de 3: habitación de Hotel Walena">
+                    <img src="{% static 'img/habitaciones/6/01.jpg' %}" alt="Habitación de Hotel Walena preparada para una estadía" class="hero-carousel-img">
+                </div>
+                <div class="carousel-item h-100" role="group" aria-roledescription="diapositiva" aria-label="3 de 3: atardecer en Riohacha">
+                    <img src="{% static 'img/atardecer.png' %}" alt="Atardecer sobre el mar en Riohacha" class="hero-carousel-img">
+                </div>
+            </div>
+
+            <div class="hero-shade" aria-hidden="true"></div>
+            <div class="hero-content container text-center" data-aos="zoom-in" data-aos-duration="1000">
+                <div class="hero-message" id="heroMessage" aria-live="polite">
+                    <h1 class="hero-title mb-3" id="heroTitle">Tu descanso en La Guajira comienza aquí</h1>
+                    <p class="hero-subtitle mb-4" id="heroSubtitle">Vive Riohacha y encuentra tu espacio para descansar.</p>
+                </div>
+                <a class="btn hero-booking-link" href="{% url 'disponibilidad' %}">
+                    <i class="bi bi-calendar-check me-2" aria-hidden="true"></i>Consultar disponibilidad
+                </a>
+            </div>
+
+            <button class="carousel-control-prev hero-carousel-arrow" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev" aria-label="Mostrar imagen anterior">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            </button>
+            <button class="carousel-control-next hero-carousel-arrow" type="button" data-bs-target="#heroCarousel" data-bs-slide="next" aria-label="Mostrar imagen siguiente">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            </button>
+
+            <div class="carousel-indicators hero-carousel-indicators">
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Mostrar imagen 1"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Mostrar imagen 2"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Mostrar imagen 3"></button>
+            </div>
+            <button id="heroCarouselToggle" class="hero-carousel-toggle" type="button" aria-label="Pausar carrusel" aria-pressed="false">
+                <i class="bi bi-pause-fill" aria-hidden="true"></i>
+                <span class="visually-hidden">Pausar carrusel</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- 5. HABITACIONES -->
+    <section id="habitaciones" class="home-section habitaciones-section">
+        <div class="container py-5">
+            <div class="home-section-heading text-center" data-aos="fade-up">
+                <p class="zonas-eyebrow">Hotel Walena</p>
+                <h2 class="zonas-heading">Un espacio para descansar</h2>
+                <div class="separador-dorado mx-auto mt-3"></div>
+                <p class="home-section-intro">Conoce algunos de nuestros espacios y encuentra el ambiente ideal para tu visita a Riohacha.</p>
+            </div>
+
+            <div class="habitaciones-grid">
+                <article class="habitacion-card" data-lightbox-group="habitaciones-destacadas" data-aos="fade-up">
+                    <div class="habitacion-card__imagen">
+                        <img src="{% static 'img/habitaciones/6/01.jpg' %}" alt="Habitación Doble Deluxe con balcón de Hotel Walena" class="habitacion-card__img">
+                        <span class="habitacion-card__etiqueta"></span>
+                    </div>
+                    <div class="habitacion-card__contenido">
+                        <h3>Luz y descanso</h3>
+                        <p>Un espacio luminoso para descansar durante tu visita a Riohacha.</p>
+                    </div>
+                </article>
+                <article class="habitacion-card" data-lightbox-group="habitaciones-destacadas" data-aos="fade-up" data-aos-delay="100">
+                    <div class="habitacion-card__imagen">
+                        <img src="{% static 'img/habitaciones/9/01.jpg' %}" alt="Habitación Triple con vistas al jardín de Hotel Walena" class="habitacion-card__img">
+                        <span class="habitacion-card__etiqueta"></span>
+                    </div>
+                    <div class="habitacion-card__contenido">
+                        <h3>Espacio para compartir</h3>
+                        <p>Una habitación amplia para disfrutar el viaje en compañía.</p>
+                    </div>
+                </article>
+                <article class="habitacion-card" data-lightbox-group="habitaciones-destacadas" data-aos="fade-up" data-aos-delay="200">
+                    <div class="habitacion-card__imagen">
+                        <img src="{% static 'img/habitaciones/1/01.jpg' %}" alt="Habitación Familiar Deluxe de Hotel Walena" class="habitacion-card__img">
+                        <span class="habitacion-card__etiqueta"></span>
+                    </div>
+                    <div class="habitacion-card__contenido">
+                        <h3>Comodidad para tu estadía</h3>
+                        <p>Encuentra un lugar acogedor para hacer una pausa en La Guajira.</p>
+                    </div>
+                </article>
+            </div>
+            <div class="text-center mt-4" data-aos="fade-up">
+                <a class="btn btn-walena-outline" href="{% url 'habitaciones' %}">Ver todas las habitaciones <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <a class="home-whatsapp-float"
+        href="https://wa.me/573128335638?text=Hola%20Hotel%20Walena%2C%20quiero%20consultar%20una%20reserva.%0AFecha%20de%20llegada%3A%20%0AFecha%20de%20salida%3A%20%0APersonas%3A%20%0ATipo%20de%20habitaci%C3%B3n%3A%20%0A%C2%BFMe%20confirman%20disponibilidad%2C%20precio%20y%20pasos%20para%20reservar%3F"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Consultar disponibilidad o solicitar una reserva por WhatsApp">
+        <i class="bi bi-whatsapp" aria-hidden="true"></i>   
+    </a>
+
+    {% include 'inc/footer_publico.html' %}
+
+    <!-- Scripts -->
+    <script src="{% static 'js/bootstrap.bundle.js' %}"></script>
+    <script src="{% static 'js/aos.js' %}"></script>
+    <script src="{% static 'js/gallery_lightbox.js' %}?v=3"></script>
+    <script>
+        AOS.init({ once: true, offset: 80 });
+
+        // Compactar el encabezado también al cargar/restaurar la página ya desplazada.
+        const publicNav = document.getElementById('mainNav');
+        const heroSection = document.querySelector('.hero-palacete');
+        const syncPublicNav = () => {
+            if (!publicNav || !heroSection) return;
+            const heroBottom = heroSection.getBoundingClientRect().bottom;
+            const navHeight = publicNav.getBoundingClientRect().height;
+            publicNav.classList.toggle('navbar-scrolled', heroBottom <= navHeight);
+        };
+        syncPublicNav();
+        window.addEventListener('scroll', syncPublicNav, { passive: true });
+        window.addEventListener('pageshow', syncPublicNav);
+
+        const heroCarouselElement = document.getElementById('heroCarousel');
+        const heroCarouselToggle = document.getElementById('heroCarouselToggle');
+        const heroMessage = document.getElementById('heroMessage');
+        const heroTitle = document.getElementById('heroTitle');
+        const heroSubtitle = document.getElementById('heroSubtitle');
+        const heroMessages = [
+            {
+                title: 'Tu descanso en La Guajira comienza aquí',
+                subtitle: 'Vive Riohacha y encuentra tu espacio para descansar.'
+            },
+            {
+                title: 'Un espacio pensado para descansar',
+                subtitle: 'Habitaciones cómodas para disfrutar cada momento de tu estadía.'
+            },
+            {
+                title: 'La Guajira te espera',
+                subtitle: 'Descubre Riohacha y sus atardeceres junto al mar.'
+            }
+        ];
+        const heroCarousel = new bootstrap.Carousel(heroCarouselElement, {
+            interval: 4000,
+            pause: false,
+            touch: true,
+            wrap: true
+        });
+        heroCarouselElement.addEventListener('slide.bs.carousel', () => {
+            heroMessage.classList.add('hero-message--changing');
+        });
+        heroCarouselElement.addEventListener('slid.bs.carousel', (event) => {
+            const message = heroMessages[event.to];
+            if (!message) return;
+            heroTitle.textContent = message.title;
+            heroSubtitle.textContent = message.subtitle;
+            heroMessage.classList.remove('hero-message--changing');
+        });
+        let heroCarouselPaused = false;
+        heroCarousel.cycle();
+
+        function updateHeroCarouselToggle() {
+            const action = heroCarouselPaused ? 'Reanudar' : 'Pausar';
+            heroCarouselToggle.setAttribute('aria-label', `${action} carrusel`);
+            heroCarouselToggle.setAttribute('aria-pressed', heroCarouselPaused ? 'true' : 'false');
+            heroCarouselToggle.querySelector('i').className = heroCarouselPaused ? 'bi bi-play-fill' : 'bi bi-pause-fill';
+            heroCarouselToggle.querySelector('.visually-hidden').textContent = `${action} carrusel`;
+        }
+
+        updateHeroCarouselToggle();
+        heroCarouselToggle.addEventListener('click', () => {
+            heroCarouselPaused = !heroCarouselPaused;
+            if (heroCarouselPaused) heroCarousel.pause();
+            else heroCarousel.cycle();
+            updateHeroCarouselToggle();
+        });
+
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden && !heroCarouselPaused) heroCarousel.cycle();
+        });
+
+        const inputEntrada = document.querySelector('input[name="fecha_entrada"]');
+        const inputSalida = document.querySelector('input[name="fecha_salida"]');
+        const hoy = new Date().toISOString().split('T')[0];
+        if (inputEntrada && inputSalida) {
+            inputEntrada.min = hoy;
+            inputEntrada.addEventListener('change', () => {
+                inputSalida.min = inputEntrada.value;
+                if (inputSalida.value < inputEntrada.value) inputSalida.value = inputEntrada.value;
+            });
+        }
+    </script>
+</body>
+</html>
