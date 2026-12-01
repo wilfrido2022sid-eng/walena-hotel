@@ -1,0 +1,7 @@
+{% extends 'administracion/base.html' %}
+{% block admin_content %}
+<section class="admin-settings-card admin-form-card">
+    <div class="admin-form-card__intro"><span class="admin-module-icon tone-violet"><i class="bi bi-person-vcard"></i></span><div><h2>{{ objeto|default:'Nueva cuenta administrativa' }}</h2><p>Los permisos del panel dependen del rol asignado.</p></div></div>
+    {% include 'administracion/inc/formulario_campos.html' %}
+</section>
+{% endblock %}

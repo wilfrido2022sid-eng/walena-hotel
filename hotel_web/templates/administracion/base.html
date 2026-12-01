@@ -1,0 +1,46 @@
+{% load static %}
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#123047">
+    <title>{{ page_title }} | Administración Hotel Walena</title>
+    <link rel="stylesheet" href="{% static 'css/bootstrap.css' %}">
+    <link rel="stylesheet" href="{% static 'css/bootstrap-icons.css' %}">
+    <link rel="stylesheet" href="{% static 'css/admin_panel.css' %}?v=admin-sections-2">
+    <script>
+        try { if (localStorage.getItem('syshsena-admin-sidebar-collapsed') === 'true') document.documentElement.classList.add('admin-sidebar-collapsed'); }
+        catch (_) {}
+    </script>
+</head>
+<body class="admin-shell">
+    {% include 'administracion/inc/topbar.html' %}
+    <div class="admin-layout">
+        {% include 'administracion/inc/sidebar.html' %}
+        <main class="admin-main admin-section-main">
+            <header class="admin-section-hero">
+                <div class="admin-section-hero__copy">
+                    <p class="admin-eyebrow">{{ page_eyebrow }}</p>
+                    <h1>{{ page_title }}</h1>
+                    <p class="admin-subtitle">{{ page_subtitle }}</p>
+                </div>
+                {% block page_tools %}{% endblock %}
+            </header>
+            {% if messages %}
+                <div class="admin-messages" role="status" aria-live="polite">
+                    {% for message in messages %}
+                        <div class="alert {% if message.tags == 'error' %}alert-danger{% else %}alert-{{ message.tags|default:'info' }}{% endif %} alert-dismissible fade show" role="alert">
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+            {% block admin_content %}{% endblock %}
+        </main>
+    </div>
+    <script src="{% static 'js/bootstrap.bundle.js' %}"></script>
+    {% include 'administracion/inc/sidebar_script.html' %}
+</body>
+</html>

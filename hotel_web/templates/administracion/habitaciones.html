@@ -1,0 +1,26 @@
+{% extends 'administracion/base.html' %}
+{% block page_tools %}<a class="admin-primary-button" href="{% url 'admin_habitacion_nueva' %}"><i class="bi bi-plus-lg"></i> Añadir habitación</a>{% endblock %}
+{% block admin_content %}
+<section class="admin-metrics admin-metrics--dashboard admin-section-metrics">
+    <article class="admin-metric"><span>Habitaciones</span><strong>{{ total_habitaciones }}</strong><i class="bi bi-door-closed"></i><small>Inventario registrado</small></article>
+    <article class="admin-metric admin-metric--blue"><span>Pisos</span><strong>{{ pisos }}</strong><i class="bi bi-buildings"></i><small>Estructura por niveles</small></article>
+    <article class="admin-metric admin-metric--green"><span>Disponibles</span><strong>{{ disponibles|default:'—' }}</strong><i class="bi bi-check-circle"></i><small>Listas para reservar</small></article>
+</section>
+<form method="get" class="admin-searchbar"><i class="bi bi-search"></i><input class="form-control" type="search" name="q" value="{{ busqueda }}" placeholder="Buscar por habitación, tipo o piso"><button class="admin-secondary-button" type="submit">Buscar</button></form>
+{% for grupo in grupos_piso %}
+<section class="admin-floor-board">
+    <div class="admin-section-heading"><div><p class="admin-eyebrow">ESTRUCTURA DEL HOTEL</p><h2>Piso {{ grupo.piso }}</h2></div><span class="admin-section-caption">{{ grupo.habitaciones|length }} habitaciones · ordenadas por posición</span></div>
+    <div class="admin-room-grid">
+        {% for habitacion in grupo.habitaciones %}
+        <article class="admin-room-card">
+            <div class="admin-room-card__top"><span class="admin-room-position">{{ habitacion.posicion|default:forloop.counter|stringformat:"02d" }}</span><span class="admin-status-pill status-{{ habitacion.estado|lower }}">{{ habitacion.get_estado_display }}</span></div>
+            <h3>Habitación {{ habitacion.numero }}</h3>
+            <p>{{ habitacion.tipo.nombre }} · hasta {{ habitacion.tipo.capacidad }} personas</p>
+            <small>{{ habitacion.hotel.nombre }}</small>
+            <div class="admin-room-card__actions"><a href="{% url 'admin_habitacion_editar' habitacion.id %}"><i class="bi bi-pencil"></i> Editar</a><form method="post" action="{% url 'admin_habitacion_eliminar' habitacion.id %}" onsubmit="return confirm('¿Eliminar la habitación {{ habitacion.numero }}?')">{% csrf_token %}<button type="submit"><i class="bi bi-trash3"></i> Eliminar</button></form></div>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+{% empty %}<section class="admin-panel-card admin-empty-panel"><i class="bi bi-door-open"></i><h2>No hay habitaciones con esos filtros</h2><p>Añade habitaciones para empezar a organizar el inventario por piso.</p></section>{% endfor %}
+{% endblock %}

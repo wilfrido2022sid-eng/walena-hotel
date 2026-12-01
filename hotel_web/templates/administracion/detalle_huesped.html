@@ -1,0 +1,10 @@
+{% extends 'administracion/base.html' %}
+{% block page_tools %}<a class="admin-primary-button" href="{% url 'admin_huesped_editar' huesped.id %}"><i class="bi bi-pencil"></i> Editar perfil</a>{% endblock %}
+{% block admin_content %}
+<section class="admin-profile-grid">
+    <article class="admin-panel-card"><p class="admin-eyebrow">IDENTIFICACIÓN</p><h2>{{ huesped.nombres }} {{ huesped.apellidos }}</h2><div class="admin-profile-facts"><span>Documento<strong>{{ huesped.get_tipo_documento_display }} · {{ huesped.numero_documento }}</strong></span><span>Teléfono<strong>{{ huesped.telefono }}</strong></span><span>Correo<strong>{{ huesped.correo }}</strong></span><span>Nacionalidad<strong>{{ huesped.nacionalidad }}</strong></span></div></article>
+    <article class="admin-metric admin-metric--blue admin-profile-count"><span>Estancias relacionadas</span><strong>{{ total_reservas }}</strong><i class="bi bi-calendar2-week"></i><small>Historial de reservas</small></article>
+</section>
+<section class="admin-table-card"><div class="admin-section-heading admin-profile-heading"><div><p class="admin-eyebrow">HISTORIAL</p><h2>Reservas del huésped</h2></div></div><div class="admin-table-wrap"><table class="admin-data-table"><thead><tr><th>Reserva</th><th>Habitación</th><th>Entrada</th><th>Salida</th><th>Estado</th><th></th></tr></thead><tbody>{% for reserva in historial %}<tr><td>#{{ reserva.id }}</td><td>{{ reserva.habitacion.numero }} · Piso {{ reserva.habitacion.piso }}</td><td>{{ reserva.fecha_entrada|date:'d/m/Y' }}</td><td>{{ reserva.fecha_salida|date:'d/m/Y' }}</td><td><span class="admin-status-pill status-{{ reserva.estado|lower }}">{{ reserva.get_estado_display }}</span></td><td><a href="{% url 'admin_reserva_editar' reserva.id %}">Abrir reserva</a></td></tr>{% empty %}<tr><td colspan="6" class="admin-empty-state">Este huésped todavía no tiene reservas.</td></tr>{% endfor %}</tbody></table></div></section>
+<a class="admin-back-link" href="{% url 'admin_huespedes' %}"><i class="bi bi-arrow-left"></i> Volver al directorio</a>
+{% endblock %}

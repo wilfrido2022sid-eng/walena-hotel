@@ -1,0 +1,20 @@
+{% load static %}
+<header class="admin-topbar">
+    <a class="admin-brand" href="{% url 'panel_administracion' %}">
+        <span class="admin-brand__mark"><img src="{% static 'img/walena-logo2.jpg' %}" alt="" onerror="this.hidden=true"></span>
+        <span><strong>SysHSENA</strong><small>Administración hotelera</small></span>
+    </a>
+    <div class="admin-topbar__right">
+        <a class="admin-site-link" href="{% url 'landing_page' %}" target="_blank" rel="noopener">
+            <i class="bi bi-box-arrow-up-right"></i><span>Ver sitio</span>
+        </a>
+        <div class="admin-user">
+            <span class="admin-user__avatar"><i class="bi bi-person-fill-gear"></i></span>
+            <span><strong>{{ request.session.usuario_nombre|default:"Administración" }}</strong><small>Administrador</small></span>
+        </div>
+        <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button class="admin-logout" type="submit" aria-label="Cerrar sesión"><i class="bi bi-box-arrow-right"></i></button>
+        </form>
+    </div>
+</header>

@@ -1,0 +1,11 @@
+<!-- Script necesario para que funcionen los menús desplegables y modales de Bootstrap -->
+    {% if request.session.usuario_rol == 'ADMIN_GERENTE' %}
+        </div>
+    </div>
+    {% include 'administracion/inc/sidebar_script.html' %}
+    {% endif %}
+    {% load static %}
+    <script src="{% static 'js/bootstrap.bundle.js' %}"></script>
+    
+</body>
+</html>

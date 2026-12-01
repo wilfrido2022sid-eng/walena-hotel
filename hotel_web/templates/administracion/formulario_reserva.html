@@ -1,0 +1,7 @@
+{% extends 'administracion/base.html' %}
+{% block admin_content %}
+<section class="admin-settings-card admin-form-card">
+    <div class="admin-form-card__intro"><span class="admin-module-icon tone-orange"><i class="bi bi-calendar2-check"></i></span><div><h2>{{ objeto|default:'Nueva reserva' }}</h2><p>Se validan capacidad de habitación y fechas que se cruzan.</p></div></div>
+    {% include 'administracion/inc/formulario_campos.html' %}
+</section>
+{% endblock %}

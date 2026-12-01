@@ -1,0 +1,7 @@
+{% extends 'administracion/base.html' %}
+{% block admin_content %}
+<section class="admin-settings-card admin-form-card">
+    <div class="admin-form-card__intro"><span class="admin-module-icon tone-green"><i class="bi bi-cash-coin"></i></span><div><h2>{{ objeto|default:'Nuevo pago' }}</h2><p>Asocia el pago con su reserva y registra el valor y el medio recibido.</p></div></div>
+    {% include 'administracion/inc/formulario_campos.html' %}
+</section>
+{% endblock %}

@@ -1,0 +1,7 @@
+{% extends 'administracion/base.html' %}
+{% block admin_content %}
+<section class="admin-settings-card admin-form-card">
+    <div class="admin-form-card__intro"><span class="admin-module-icon tone-slate"><i class="bi bi-database-gear"></i></span><div><h2>{{ etiqueta }}</h2><p>Los datos se validan con el formulario del modelo seleccionado.</p></div></div>
+    {% include 'administracion/inc/formulario_campos.html' %}
+</section>
+{% endblock %}

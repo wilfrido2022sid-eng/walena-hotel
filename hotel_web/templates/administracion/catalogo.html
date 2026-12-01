@@ -1,0 +1,20 @@
+{% extends 'administracion/base.html' %}
+{% block admin_content %}
+<section class="admin-catalog-grid">
+    <article class="admin-panel-card admin-catalog-card">
+        <div class="admin-panel-heading"><div><p class="admin-eyebrow">ALOJAMIENTO</p><h2>Tipos de habitación</h2></div><a class="admin-primary-button" href="{% url 'admin_catalogo_nuevo' 'tipo' %}"><i class="bi bi-plus-lg"></i> Añadir tipo</a></div>
+        <div class="admin-catalog-list">
+            {% for tipo in tipos %}<div class="admin-catalog-row"><span class="admin-module-icon tone-blue"><i class="bi bi-door-open"></i></span><div class="admin-catalog-row__copy"><strong>{{ tipo.nombre }}</strong><small>{{ tipo.capacidad }} personas · ${{ tipo.precio_base_noche|floatformat:0 }} por noche · {{ tipo.total_habitaciones }} habitaciones</small></div><div class="admin-row-actions"><a href="{% url 'admin_catalogo_editar' 'tipo' tipo.id %}" aria-label="Editar {{ tipo.nombre }}"><i class="bi bi-pencil"></i></a><form method="post" action="{% url 'admin_catalogo_eliminar' 'tipo' tipo.id %}" onsubmit="return confirm('¿Eliminar este tipo de habitación?')">{% csrf_token %}<button class="is-danger" type="submit" aria-label="Eliminar {{ tipo.nombre }}"><i class="bi bi-trash3"></i></button></form></div></div>
+            {% empty %}<p class="admin-empty-state">Todavía no hay tipos de habitación.</p>{% endfor %}
+        </div>
+    </article>
+    <article class="admin-panel-card admin-catalog-card">
+        <div class="admin-panel-heading"><div><p class="admin-eyebrow">EXTRAS DE ESTANCIA</p><h2>Servicios</h2></div><a class="admin-primary-button" href="{% url 'admin_catalogo_nuevo' 'servicio' %}"><i class="bi bi-plus-lg"></i> Añadir servicio</a></div>
+        <div class="admin-catalog-list">
+            {% for servicio in servicios %}<div class="admin-catalog-row"><span class="admin-module-icon tone-gold"><i class="bi bi-stars"></i></span><div class="admin-catalog-row__copy"><strong>{{ servicio.nombre }}</strong><small>{{ servicio.get_categoria_display }} · ${{ servicio.precio|floatformat:0 }}</small></div><div class="admin-row-actions"><a href="{% url 'admin_catalogo_editar' 'servicio' servicio.id %}" aria-label="Editar {{ servicio.nombre }}"><i class="bi bi-pencil"></i></a><form method="post" action="{% url 'admin_catalogo_eliminar' 'servicio' servicio.id %}" onsubmit="return confirm('¿Eliminar este servicio del catálogo?')">{% csrf_token %}<button class="is-danger" type="submit" aria-label="Eliminar {{ servicio.nombre }}"><i class="bi bi-trash3"></i></button></form></div></div>
+            {% empty %}<p class="admin-empty-state">Todavía no hay servicios configurados.</p>{% endfor %}
+        </div>
+    </article>
+</section>
+<p class="admin-footnote"><i class="bi bi-info-circle"></i> Los cambios del catálogo se reflejan en la gestión de habitaciones y en los consumos de las reservas.</p>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends 'administracion/base.html' %}
+{% block page_tools %}{% if modelo_key %}<a class="admin-primary-button" href="{% url 'admin_control_datos_nuevo' modelo_key %}"><i class="bi bi-plus-lg"></i> Añadir registro</a>{% endif %}{% endblock %}
+{% block admin_content %}
+<section class="admin-model-grid">
+    {% for modelo in modelos %}<a class="admin-model-card {% if modelo.key == modelo_key %}is-selected{% endif %}" href="{% url 'admin_control_datos_modelo' modelo.key %}"><span class="admin-model-card__icon"><i class="bi bi-table"></i></span><span><strong>{{ modelo.label }}</strong><small>{{ modelo.count }} registros</small></span><i class="bi bi-arrow-right"></i></a>{% endfor %}
+</section>
+{% if modelo_key %}
+<section class="admin-table-card admin-data-manager"><div class="admin-section-heading"><div><p class="admin-eyebrow">TABLA SELECCIONADA</p><h2>{{ etiqueta }}</h2><p class="admin-section-caption">Se muestran hasta 150 registros. Usa la búsqueda para acotar resultados.</p></div></div>
+<form method="get" class="admin-searchbar"><i class="bi bi-search"></i><input class="form-control" name="q" value="{{ busqueda }}" placeholder="Buscar por el primer campo de texto"><button class="admin-secondary-button" type="submit">Buscar</button></form>
+<div class="admin-table-wrap"><table class="admin-data-table"><thead><tr>{% for columna in columnas %}<th>{{ columna.verbose_name|capfirst }}</th>{% endfor %}<th>Acciones</th></tr></thead><tbody>{% for fila in filas %}<tr>{% for celda in fila.celdas %}<td>{{ celda|truncatechars:70 }}</td>{% endfor %}<td><div class="admin-row-actions"><a href="{% url 'admin_control_datos_editar' modelo_key fila.pk %}" title="Editar"><i class="bi bi-pencil"></i></a><a class="is-danger" href="{% url 'admin_control_datos_eliminar' modelo_key fila.pk %}" title="Eliminar"><i class="bi bi-trash3"></i></a></div></td></tr>{% empty %}<tr><td colspan="20" class="admin-empty-state">No hay registros para mostrar.</td></tr>{% endfor %}</tbody></table></div></section>
+{% else %}<section class="admin-panel-card admin-data-intro"><span class="admin-module-icon tone-slate"><i class="bi bi-database-gear"></i></span><div><h2>Elige una tabla del proyecto</h2><p>Desde aquí puedes crear, revisar, editar y eliminar registros de los modelos operativos del hotel. Las relaciones protegidas conservan la integridad del sistema.</p></div></section>{% endif %}
+{% endblock %}

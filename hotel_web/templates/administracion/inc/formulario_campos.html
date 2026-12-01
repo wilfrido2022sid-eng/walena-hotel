@@ -1,0 +1,14 @@
+<form method="post" class="admin-data-form">
+    {% csrf_token %}
+    {% if formulario.non_field_errors %}<div class="alert alert-danger">{{ formulario.non_field_errors }}</div>{% endif %}
+    <div class="admin-form-grid">
+        {% for field in formulario %}
+        <div class="admin-form-field {% if field.field.widget.input_type == 'checkbox' %}admin-form-field--check{% endif %}">
+            {% if field.field.widget.input_type == 'checkbox' %}<label class="admin-check-label" for="{{ field.id_for_label }}">{{ field }}<span>{{ field.label }}</span></label>{% else %}<label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% endif %}
+            {% if field.help_text %}<small class="form-text">{{ field.help_text }}</small>{% endif %}
+            {% for error in field.errors %}<span class="admin-field-error">{{ error }}</span>{% endfor %}
+        </div>
+        {% endfor %}
+    </div>
+    <div class="admin-form-actions"><a class="admin-secondary-button" href="{{ cancel_url|default:'/' }}">Cancelar</a><button class="admin-primary-button" type="submit"><i class="bi bi-check2-circle"></i> Guardar cambios</button></div>
+</form>

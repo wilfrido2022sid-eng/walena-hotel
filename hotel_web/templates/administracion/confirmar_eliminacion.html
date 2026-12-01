@@ -1,0 +1,4 @@
+{% extends 'administracion/base.html' %}
+{% block admin_content %}
+<section class="admin-confirm-card"><span class="admin-confirm-icon"><i class="bi bi-exclamation-triangle"></i></span><p class="admin-eyebrow">ACCIÓN IRREVERSIBLE</p><h2>¿Eliminar {{ etiqueta }}?</h2><p>Registro seleccionado: <strong>{{ objeto }}</strong></p><p>La base de datos puede eliminar también registros dependientes. Si hay relaciones protegidas, el sistema impedirá la acción. Revisa el elemento y sus vínculos antes de confirmar.</p><form method="post">{% csrf_token %}<a class="admin-secondary-button" href="{{ regreso }}">Cancelar</a><button class="admin-danger-button" type="submit"><i class="bi bi-trash3"></i> Confirmar eliminación</button></form></section>
+{% endblock %}

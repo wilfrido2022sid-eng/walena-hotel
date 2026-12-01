@@ -1,0 +1,7 @@
+{% extends 'administracion/base.html' %}
+{% block admin_content %}
+<section class="admin-settings-card admin-form-card">
+    <div class="admin-form-card__intro"><span class="admin-module-icon tone-blue"><i class="bi bi-door-open"></i></span><div><h2>{{ objeto|default:'Nueva habitación' }}</h2><p>La posición ordena las tarjetas dentro del piso en esta vista.</p></div></div>
+    {% include 'administracion/inc/formulario_campos.html' %}
+</section>
+{% endblock %}

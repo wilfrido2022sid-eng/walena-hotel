@@ -1,0 +1,55 @@
+{% load static %}
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Datos del hotel | Administración SysHSENA</title>
+    <link rel="stylesheet" href="{% static 'css/bootstrap.css' %}">
+    <link rel="stylesheet" href="{% static 'css/bootstrap-icons.css' %}">
+    <link rel="stylesheet" href="{% static 'css/admin_panel.css' %}?v=admin-sections-2">
+    <script>
+        try { if (localStorage.getItem('syshsena-admin-sidebar-collapsed') === 'true') document.documentElement.classList.add('admin-sidebar-collapsed'); }
+        catch (_) {}
+    </script>
+</head>
+<body class="admin-shell">
+    {% include 'administracion/inc/topbar.html' %}
+    <div class="admin-layout">
+        {% include 'administracion/inc/sidebar.html' with admin_active='hotel' %}
+        <main class="admin-main">
+            <section class="admin-settings">
+                <a class="admin-back-link" href="{% url 'panel_administracion' %}"><i class="bi bi-arrow-left"></i> Administración del hotel</a>
+                <div class="admin-welcome admin-welcome--settings">
+                    <div><p class="admin-eyebrow">CONFIGURACIÓN DEL ESTABLECIMIENTO</p><h1>Datos generales del hotel</h1><p class="admin-subtitle">Edita la información básica que utiliza SysHSENA.</p></div>
+                </div>
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert {% if message.tags == 'error' %}alert-danger{% else %}alert-{{ message.tags|default:'info' }}{% endif %}" role="status">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+                <form method="post" class="admin-settings-card">
+                    {% csrf_token %}
+                    {% if formulario.non_field_errors %}<div class="alert alert-danger">{{ formulario.non_field_errors }}</div>{% endif %}
+                    <div class="admin-form-grid">
+                        {% for field in formulario %}
+                            <div class="admin-form-field {% if field.name == 'direccion' %}admin-form-field--wide{% endif %}">
+                                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                                {{ field }}
+                                {% if field.help_text %}<small class="form-text">{{ field.help_text }}</small>{% endif %}
+                                {% for error in field.errors %}<span class="admin-field-error">{{ error }}</span>{% endfor %}
+                            </div>
+                        {% endfor %}
+                    </div>
+                    <div class="admin-form-actions">
+                        <a class="admin-secondary-button" href="{% url 'panel_administracion' %}">Cancelar</a>
+                        <button class="admin-primary-button" type="submit"><i class="bi bi-check2-circle"></i> Guardar datos</button>
+                    </div>
+                </form>
+                <p class="admin-footnote"><i class="bi bi-info-circle"></i> Esta primera versión administra los campos ya existentes en el modelo del hotel. Descripción, municipio, políticas, fotos y otros ajustes se incorporarán en las siguientes etapas.</p>
+            </section>
+        </main>
+    </div>
+    {% include 'administracion/inc/sidebar_script.html' %}
+</body>
+</html>

@@ -1,0 +1,7 @@
+{% extends 'administracion/base.html' %}
+{% block admin_content %}
+<section class="admin-settings-card admin-form-card">
+    <div class="admin-form-card__intro"><span class="admin-module-icon {% if clase == 'tipo' %}tone-blue{% else %}tone-gold{% endif %}"><i class="bi bi-{% if clase == 'tipo' %}door-open{% else %}stars{% endif %}"></i></span><div><h2>{{ objeto|default:etiqueta }}</h2><p>Este catálogo es utilizado por la operación administrativa y las reservas.</p></div></div>
+    {% include 'administracion/inc/formulario_campos.html' %}
+</section>
+{% endblock %}

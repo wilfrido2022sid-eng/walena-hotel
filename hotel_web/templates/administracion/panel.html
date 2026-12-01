@@ -1,0 +1,207 @@
+{% load static %}
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#123047">
+    <title>Administración | SysHSENA</title>
+    <link rel="stylesheet" href="{% static 'css/bootstrap.css' %}">
+    <link rel="stylesheet" href="{% static 'css/bootstrap-icons.css' %}">
+    <link rel="stylesheet" href="{% static 'css/admin_panel.css' %}?v=admin-sections-2">
+    <script>
+        try { if (localStorage.getItem('syshsena-admin-sidebar-collapsed') === 'true') document.documentElement.classList.add('admin-sidebar-collapsed'); }
+        catch (_) {}
+    </script>
+</head>
+<body class="admin-shell">
+    {% include 'administracion/inc/topbar.html' %}
+
+    <div class="admin-layout">
+        {% include 'administracion/inc/sidebar.html' with admin_active='dashboard' %}
+
+        <main class="admin-main admin-dashboard">
+            <div class="admin-welcome admin-dashboard-welcome">
+                <span class="admin-dashboard-logo"><img src="{% static 'img/walena-logo2.jpg' %}" alt="Logo del Hotel Walena"></span>
+                <div>
+                    <p class="admin-eyebrow">DASHBOARD DEL HOTEL</p>
+                    <h1>Resumen general</h1>
+                    <p class="admin-subtitle">Estado operativo para hoy, {{ hoy|date:"l, j F Y" }}.</p>
+                </div>
+                <a class="admin-primary-button" href="{% url 'admin_reservas' %}">
+                    <i class="bi bi-calendar2-check"></i> Ver reservas
+                </a>
+            </div>
+
+            {% if messages %}
+                <div class="admin-messages" role="status" aria-live="polite">
+                    {% for message in messages %}
+                        <div class="alert {% if message.tags == 'error' %}alert-danger{% else %}alert-{{ message.tags|default:'info' }}{% endif %} alert-dismissible fade show" role="alert">
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <section class="admin-hotel-card">
+                <div class="admin-hotel-card__icon"><i class="bi bi-building-check"></i></div>
+                <div class="admin-hotel-card__info">
+                    <span class="admin-card-kicker">ESTABLECIMIENTO CONFIGURADO</span>
+                    <h2>{{ hotel.nombre|default:"Hotel sin configurar" }}</h2>
+                    <p><i class="bi bi-geo-alt"></i> {{ hotel.direccion|default:"Completa los datos generales del hotel." }}</p>
+                </div>
+                <a href="{% url 'configuracion_hotel' %}" class="admin-text-link">Editar información <i class="bi bi-arrow-right"></i></a>
+            </section>
+
+            <section class="admin-metrics admin-metrics--dashboard" aria-label="Indicadores del hotel">
+                <article class="admin-metric"><span>Habitaciones</span><strong>{{ total_habitaciones }}</strong><i class="bi bi-door-closed"></i><small>Inventario total</small></article>
+                <article class="admin-metric admin-metric--green"><span>Disponibles</span><strong>{{ disponibles }}</strong><i class="bi bi-check-circle"></i><small>Listas para reservar</small></article>
+                <article class="admin-metric admin-metric--blue"><span>Ocupadas</span><strong>{{ ocupadas }}</strong><i class="bi bi-person-badge"></i><small>Ocupación {{ porcentaje_ocupacion }}%</small></article>
+                <article class="admin-metric admin-metric--orange"><span>Reservas activas</span><strong>{{ reservas_activas }}</strong><i class="bi bi-calendar2-check"></i><small>{{ reservas_pendientes }} pendientes de pago</small></article>
+                <article class="admin-metric admin-metric--violet"><span>Llegadas de hoy</span><strong>{{ total_llegadas_hoy }}</strong><i class="bi bi-box-arrow-in-right"></i><small>Entradas confirmadas</small></article>
+                <article class="admin-metric admin-metric--rose"><span>Salidas de hoy</span><strong>{{ total_salidas_hoy }}</strong><i class="bi bi-box-arrow-left"></i><small>Huéspedes en casa</small></article>
+            </section>
+
+            <section class="admin-quick-access">
+                <div class="admin-section-heading"><div><p class="admin-eyebrow">CONTROL CENTRAL</p><h2>Áreas de administración</h2></div><span class="admin-section-caption">Accesos directos a la gestión completa</span></div>
+                <div class="admin-quick-grid">
+                    <a href="{% url 'configuracion_hotel' %}"><i class="bi bi-buildings"></i><span><strong>Hotel</strong><small>Datos y configuración</small></span></a>
+                    <a href="{% url 'admin_habitaciones' %}"><i class="bi bi-door-open"></i><span><strong>Habitaciones</strong><small>Pisos y posiciones</small></span></a>
+                    <a href="{% url 'admin_usuarios' %}"><i class="bi bi-people"></i><span><strong>Accesos</strong><small>Personal y roles</small></span></a>
+                    <a href="{% url 'admin_reservas' %}"><i class="bi bi-calendar2-check"></i><span><strong>Reservas</strong><small>Estancias y operación</small></span></a>
+                    <a href="{% url 'admin_huespedes' %}"><i class="bi bi-person-lines-fill"></i><span><strong>Huéspedes</strong><small>Perfiles e historial</small></span></a>
+                    <a href="{% url 'admin_catalogo' %}"><i class="bi bi-tags"></i><span><strong>Tipos y servicios</strong><small>Catálogo y tarifas</small></span></a>
+                    <a href="{% url 'admin_finanzas' %}"><i class="bi bi-cash-stack"></i><span><strong>Finanzas</strong><small>Pagos y facturas</small></span></a>
+                    <a href="{% url 'admin_reportes' %}"><i class="bi bi-bar-chart-line"></i><span><strong>Reportes y datos</strong><small>Indicadores y registros</small></span></a>
+                </div>
+            </section>
+
+            <section class="admin-dashboard-grid" aria-label="Actividad y estado del hotel">
+                <article class="admin-panel-card admin-week-chart">
+                    <div class="admin-panel-heading">
+                        <div><p class="admin-eyebrow">PRÓXIMOS 7 DÍAS</p><h2>Ocupación prevista</h2></div>
+                        <span class="admin-chart-legend"><i></i> Habitaciones reservadas</span>
+                    </div>
+                    <div class="admin-bar-chart" role="img" aria-label="Habitaciones con reservas confirmadas o en curso por día">
+                        {% for dia in ocupacion_semana %}
+                            <div class="admin-bar-column">
+                                <strong>{{ dia.cantidad }}</strong>
+                                <div class="admin-bar-track"><span class="{% if dia.fecha == hoy %}is-today{% endif %}" style="height: {{ dia.porcentaje }}%"></span></div>
+                                <b>{{ dia.etiqueta }}</b>
+                                <small>{{ dia.fecha|date:"j M" }}</small>
+                            </div>
+                        {% endfor %}
+                    </div>
+                    <p class="admin-panel-caption">Basado en reservas confirmadas y huéspedes que ya hicieron check-in.</p>
+                </article>
+
+                <article class="admin-panel-card admin-floor-card">
+                    <div class="admin-panel-heading">
+                        <div><p class="admin-eyebrow">DISTRIBUCIÓN ACTUAL</p><h2>Habitaciones por piso</h2></div>
+                        <i class="bi bi-buildings admin-heading-icon"></i>
+                    </div>
+                    {% for piso in ocupacion_por_piso %}
+                        <div class="admin-floor-row">
+                            <div class="admin-floor-label"><strong>Piso {{ piso.piso }}</strong><span>{{ piso.ocupadas }} de {{ piso.total }} ocupadas</span></div>
+                            <div class="admin-progress"><span style="width: {{ piso.porcentaje }}%"></span></div>
+                            <small>{{ piso.porcentaje }}%</small>
+                        </div>
+                    {% empty %}
+                        <p class="admin-empty-state">Aún no hay habitaciones registradas.</p>
+                    {% endfor %}
+                    <div class="admin-floor-legend"><span><i class="is-available"></i>{{ disponibles }} disponibles</span><span><i class="is-cleaning"></i>{{ en_aseo }} en aseo</span><span><i class="is-maintenance"></i>{{ habitaciones_mantenimiento }} mantenimiento</span></div>
+                </article>
+
+                <article class="admin-panel-card admin-agenda-card">
+                    <div class="admin-panel-heading">
+                        <div><p class="admin-eyebrow">AGENDA DE HOY</p><h2>Llegadas</h2></div>
+                        <span class="admin-count-pill">{{ total_llegadas_hoy }}</span>
+                    </div>
+                    {% for reserva in llegadas_hoy %}
+                        <div class="admin-agenda-row">
+                            <span class="admin-agenda-icon is-arrival"><i class="bi bi-box-arrow-in-right"></i></span>
+                            <span class="admin-agenda-person"><strong>{{ reserva.huesped.nombres }} {{ reserva.huesped.apellidos }}</strong><small>Habitación {{ reserva.habitacion.numero }}</small></span>
+                            <a href="{% url 'admin_reservas' %}" aria-label="Ver reservas"><i class="bi bi-chevron-right"></i></a>
+                        </div>
+                    {% empty %}
+                        <p class="admin-empty-state">No hay llegadas confirmadas para hoy.</p>
+                    {% endfor %}
+                    <a class="admin-panel-link" href="{% url 'admin_reservas' %}">Ver reservas <i class="bi bi-arrow-right"></i></a>
+                </article>
+
+                <article class="admin-panel-card admin-agenda-card">
+                    <div class="admin-panel-heading">
+                        <div><p class="admin-eyebrow">AGENDA DE HOY</p><h2>Salidas</h2></div>
+                        <span class="admin-count-pill is-blue">{{ total_salidas_hoy }}</span>
+                    </div>
+                    {% for reserva in salidas_hoy %}
+                        <div class="admin-agenda-row">
+                            <span class="admin-agenda-icon is-departure"><i class="bi bi-box-arrow-left"></i></span>
+                            <span class="admin-agenda-person"><strong>{{ reserva.huesped.nombres }} {{ reserva.huesped.apellidos }}</strong><small>Habitación {{ reserva.habitacion.numero }}</small></span>
+                            <a href="{% url 'admin_reservas' %}" aria-label="Ver reservas"><i class="bi bi-chevron-right"></i></a>
+                        </div>
+                    {% empty %}
+                        <p class="admin-empty-state">No hay salidas pendientes para hoy.</p>
+                    {% endfor %}
+                    <a class="admin-panel-link" href="{% url 'admin_reservas' %}">Ver reservas <i class="bi bi-arrow-right"></i></a>
+                </article>
+
+                <article class="admin-panel-card admin-finance-card">
+                    <div class="admin-panel-heading">
+                        <div><p class="admin-eyebrow">FINANZAS</p><h2>Resumen de ingresos</h2></div>
+                        <i class="bi bi-cash-coin admin-heading-icon"></i>
+                    </div>
+                    <div class="admin-finance-value"><span>Pagos recibidos este mes</span><strong>$ {{ ingresos_mes }} <small>COP</small></strong></div>
+                    <div class="admin-finance-divider"></div>
+                    <div class="admin-finance-value is-balance"><span>Saldo pendiente en facturas</span><strong>$ {{ saldo_facturas }} <small>COP</small></strong></div>
+                    <p class="admin-panel-caption">Ingresos calculados desde pagos registrados; el saldo corresponde a facturas emitidas.</p>
+                </article>
+
+                <article class="admin-panel-card admin-alert-card">
+                    <div class="admin-panel-heading">
+                        <div><p class="admin-eyebrow">REVISIÓN RÁPIDA</p><h2>Atención del día</h2></div>
+                        <i class="bi bi-bell admin-heading-icon"></i>
+                    </div>
+                    {% if reservas_pendientes %}
+                    <div class="admin-alert-row"><i class="bi bi-hourglass-split"></i><span><strong>{{ reservas_pendientes }} reservas</strong> pendientes de pago</span><a href="{% url 'admin_reservas' %}">Revisar</a></div>
+                    {% endif %}
+                    {% if habitaciones_mantenimiento %}
+                        <div class="admin-alert-row is-warning"><i class="bi bi-tools"></i><span><strong>{{ habitaciones_mantenimiento }} habitaciones</strong> en mantenimiento</span><a href="{% url 'admin_habitaciones' %}">Ver</a></div>
+                    {% endif %}
+                    {% if not reservas_pendientes and not habitaciones_mantenimiento %}
+                        <p class="admin-empty-state admin-empty-state--success"><i class="bi bi-check-circle"></i> No hay alertas operativas pendientes.</p>
+                    {% endif %}
+                    <div class="admin-mini-stats"><span><strong>{{ total_huespedes }}</strong> huéspedes registrados</span><span><strong>{{ total_usuarios }}</strong> usuarios</span><span><strong>{{ total_servicios }}</strong> servicios</span></div>
+                </article>
+
+                <article class="admin-panel-card admin-recent-card">
+                    <div class="admin-panel-heading">
+                        <div><p class="admin-eyebrow">MOVIMIENTO RECIENTE</p><h2>Últimas reservas</h2></div>
+                        <a class="admin-panel-link" href="{% url 'admin_reservas' %}">Ver todas <i class="bi bi-arrow-right"></i></a>
+                    </div>
+                    <div class="admin-table-wrap">
+                        <table class="admin-recent-table">
+                            <thead><tr><th>Huésped</th><th>Habitación</th><th>Estadía</th><th>Estado</th></tr></thead>
+                            <tbody>
+                                {% for reserva in reservas_recientes %}
+                                    <tr>
+                                        <td>{{ reserva.huesped.nombres }} {{ reserva.huesped.apellidos }}</td>
+                                        <td>{{ reserva.habitacion.numero }}</td>
+                                        <td>{{ reserva.fecha_entrada|date:"j M" }} – {{ reserva.fecha_salida|date:"j M Y" }}</td>
+                                        <td><span class="admin-status-pill status-{{ reserva.estado|lower }}">{{ reserva.get_estado_display }}</span></td>
+                                    </tr>
+                                {% empty %}
+                                    <tr><td colspan="4" class="admin-empty-state">Todavía no hay reservas registradas.</td></tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+            </section>
+        </main>
+    </div>
+    <script src="{% static 'js/bootstrap.bundle.js' %}"></script>
+    {% include 'administracion/inc/sidebar_script.html' %}
+</body>
+</html>

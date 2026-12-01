@@ -1,0 +1,31 @@
+<script>
+    (function () {
+        const boton = document.getElementById('adminSidebarToggle');
+        const raiz = document.documentElement;
+        if (!boton) return;
+        const mediaMovil = window.matchMedia('(max-width: 760px)');
+        function menuGuardado() {
+            try { return localStorage.getItem('syshsena-admin-sidebar-collapsed') === 'true'; }
+            catch (_) { return false; }
+        }
+        function actualizarMenu(plegado, guardar) {
+            const aplicarPlegado = plegado && !mediaMovil.matches;
+            raiz.classList.toggle('admin-sidebar-collapsed', aplicarPlegado);
+            boton.setAttribute('aria-expanded', aplicarPlegado ? 'false' : 'true');
+            boton.setAttribute('aria-label', aplicarPlegado ? 'Expandir menú lateral' : 'Contraer menú lateral');
+            boton.title = aplicarPlegado ? 'Expandir menú lateral' : 'Contraer menú lateral';
+            boton.innerHTML = aplicarPlegado
+                ? '<i class="bi bi-chevron-right" aria-hidden="true"></i>'
+                : '<i class="bi bi-chevron-left" aria-hidden="true"></i>';
+            if (guardar) {
+                try { localStorage.setItem('syshsena-admin-sidebar-collapsed', aplicarPlegado ? 'true' : 'false'); }
+                catch (_) {}
+            }
+        }
+        actualizarMenu(menuGuardado(), false);
+        boton.addEventListener('click', function () {
+            actualizarMenu(!raiz.classList.contains('admin-sidebar-collapsed'), true);
+        });
+        mediaMovil.addEventListener('change', function () { actualizarMenu(menuGuardado(), false); });
+    })();
+</script>
